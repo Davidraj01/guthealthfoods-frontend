@@ -4,9 +4,9 @@ import Hero from '../components/Hero';
 import TrustStrip from '../components/TrustStrip';
 import CategoryTiles from '../components/CategoryTiles';
 import ProductBrowser from '../components/ProductBrowser';
+import NutStory3D from '../components/NutStory3D';
 import OilFreeCompare from '../components/OilFreeCompare';
 import WhyUs from '../components/WhyUs';
-import IngredientSpotlight from '../components/IngredientSpotlight';
 import Process from '../components/Process';
 import BulkBanner from '../components/BulkBanner';
 import ReachBanner from '../components/ReachBanner';
@@ -39,9 +39,9 @@ export default function Home() {
         </div>
       </section>
 
+      <NutStory3D />
       <OilFreeCompare />
       <WhyUs />
-      <IngredientSpotlight />
       <Process />
       <BulkBanner />
       <ReachBanner />

@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Heart, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Process from '../components/Process';
-import IngredientSpotlight from '../components/IngredientSpotlight';
 import { FadeUp, Stagger, StaggerItem } from '../components/Motion';
 
 const VALUES = [
@@ -71,7 +70,6 @@ export default function About() {
       </section>
 
       <Process />
-      <IngredientSpotlight />
     </>
   );
 }

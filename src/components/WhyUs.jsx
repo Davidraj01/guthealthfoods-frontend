@@ -55,11 +55,12 @@ export default function WhyUs() {
     setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 12);
     const slides = el.querySelectorAll('[data-why-slide]');
     if (!slides.length) return;
-    const center = el.scrollLeft + el.clientWidth * 0.35;
+    const padLeft = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const targetLeft = el.scrollLeft + padLeft;
     let closest = 0;
     let best = Infinity;
     slides.forEach((s, idx) => {
-      const dist = Math.abs(s.offsetLeft + s.offsetWidth * 0.5 - center);
+      const dist = Math.abs(s.offsetLeft - targetLeft);
       if (dist < best) {
         best = dist;
         closest = idx;
@@ -80,12 +81,22 @@ export default function WhyUs() {
     };
   }, [sync]);
 
+  const scrollByCard = (dir) => {
+    const el = track.current;
+    if (!el) return;
+    const first = el.querySelector('[data-why-slide]');
+    const gap = parseFloat(getComputedStyle(el).columnGap || getComputedStyle(el).gap) || 20;
+    const step = first ? first.offsetWidth + gap : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
   const scrollTo = (idx) => {
     const el = track.current;
     if (!el) return;
     const clamped = Math.max(0, Math.min(GALLERY.length - 1, idx));
     const slide = el.querySelectorAll('[data-why-slide]')[clamped];
-    if (slide) el.scrollTo({ left: slide.offsetLeft - 16, behavior: 'smooth' });
+    const padLeft = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    if (slide) el.scrollTo({ left: Math.max(0, slide.offsetLeft - padLeft), behavior: 'smooth' });
   };
 
   return (
@@ -119,7 +130,7 @@ export default function WhyUs() {
       <div className="relative mt-9 sm:mt-11">
         <button
           type="button"
-          onClick={() => scrollTo(page - 1)}
+          onClick={() => scrollByCard(-1)}
           disabled={!canPrev}
           aria-label="Previous photo"
           className="absolute left-3 top-[38%] z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-forest-dark/80 text-cream shadow-lift backdrop-blur transition hover:bg-forest-dark disabled:pointer-events-none disabled:opacity-0 sm:grid lg:left-6"
@@ -129,7 +140,7 @@ export default function WhyUs() {
 
         <button
           type="button"
-          onClick={() => scrollTo(page + 1)}
+          onClick={() => scrollByCard(1)}
           disabled={!canNext}
           aria-label="Next photo"
           className="absolute right-3 top-[38%] z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-forest-dark/80 text-cream shadow-lift backdrop-blur transition hover:bg-forest-dark disabled:pointer-events-none disabled:opacity-0 sm:grid lg:right-6"
@@ -141,11 +152,11 @@ export default function WhyUs() {
           ref={track}
           tabIndex={0}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') scrollTo(page + 1);
-            if (e.key === 'ArrowLeft') scrollTo(page - 1);
+            if (e.key === 'ArrowRight') scrollByCard(1);
+            if (e.key === 'ArrowLeft') scrollByCard(-1);
           }}
           aria-label="Inside our kitchen photo gallery"
-          className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-4 sm:gap-5 sm:px-8 lg:px-14"
+          className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth scroll-pl-4 px-4 pb-4 sm:gap-5 sm:scroll-pl-8 sm:px-8 lg:scroll-pl-14 lg:px-14"
         >
           {GALLERY.map(({ src, title, text }, i) => (
             <figure
