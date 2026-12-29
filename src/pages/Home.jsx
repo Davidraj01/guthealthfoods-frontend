@@ -4,7 +4,6 @@ import Hero from '../components/Hero';
 import TrustStrip from '../components/TrustStrip';
 import CategoryTiles from '../components/CategoryTiles';
 import ProductBrowser from '../components/ProductBrowser';
-import NutStory3D from '../components/NutStory3D';
 import OilFreeCompare from '../components/OilFreeCompare';
 import WhyUs from '../components/WhyUs';
 import Process from '../components/Process';
@@ -39,7 +38,6 @@ export default function Home() {
         </div>
       </section>
 
-      <NutStory3D />
       <OilFreeCompare />
       <WhyUs />
       <Process />
