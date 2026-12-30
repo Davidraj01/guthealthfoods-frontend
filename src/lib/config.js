@@ -22,9 +22,8 @@ export const CHECKOUT_CONFIG = {
 
 export const CATEGORIES = [
   { id: 'all', label: 'All' },
-  { id: 'roasted', label: 'Roasted Nuts & Mixes' },
-  { id: 'laddu', label: 'No-Sugar Laddus' },
-  { id: 'sprouted', label: 'Sprouted' },
+  { id: 'roasted', label: 'Spicy Snacks' },
+  { id: 'laddu', label: 'Sweets & Laddus' },
 ];
 
 export const API_URL = import.meta.env.VITE_API_URL || '';

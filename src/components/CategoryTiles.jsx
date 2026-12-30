@@ -7,27 +7,27 @@ import TiltCard3D from './ui/TiltCard3D';
 const TILES = [
   {
     to: '/shop?category=roasted',
-    title: 'Roasted Nuts & Mixes',
-    note: 'Crunchy, oil-free, ready to eat',
+    title: 'Spicy Snacks',
+    note: 'Broken cashew & seed crunches',
     image: '/images/cat-roasted.jpg',
   },
   {
     to: '/shop?category=laddu',
     title: 'No-Sugar Laddus',
-    note: 'Sweetened only by soft dates',
+    note: 'Sweetened only by dates & raisins',
     image: '/images/cat-laddu.jpg',
   },
   {
-    to: '/shop?category=sprouted',
-    title: 'Sprouted Mixes',
-    note: 'Light & easy on the stomach',
-    image: '/images/cat-sprouted.jpg',
+    to: '/shop?category=roasted',
+    title: 'Raisins & Flax Mix',
+    note: 'Flax seed, raisins & sesame',
+    image: '/images/cat-seeds.jpg',
   },
   {
     to: '/shop',
-    title: 'Seed Blends',
-    note: 'Flax, pumpkin & daily fibre',
-    image: '/images/cat-seeds.jpg',
+    title: 'All Pouches',
+    note: 'Browse our complete fresh menu',
+    image: '/images/prod-peanut-laddu.jpg',
   },
 ];
 

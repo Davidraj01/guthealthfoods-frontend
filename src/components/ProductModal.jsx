@@ -10,7 +10,6 @@ import { flyToCart } from '../store/flightStore';
 export default function ProductModal({ product, onClose }) {
   const [variantId, setVariantId] = useState(product.variants[0]._id);
   const [qty, setQty] = useState(1);
-  const [zoom, setZoom] = useState(null); // {x, y} in % while hovering the image
   const add = useCart((s) => s.add);
   const open = useCart((s) => s.open);
   const btnRef = useRef(null);
@@ -27,11 +26,6 @@ export default function ProductModal({ product, onClose }) {
       document.body.style.overflow = prev;
     };
   }, [onClose]);
-
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
-  };
 
   const handleAdd = () => {
     add(product, variant, qty);
@@ -63,18 +57,9 @@ export default function ProductModal({ product, onClose }) {
           <X className="h-4 w-4" />
         </button>
 
-        {/* Image with hover zoom */}
-        <div
-          className="relative aspect-square cursor-zoom-in overflow-hidden bg-white md:aspect-auto md:min-h-[460px]"
-          onMouseMove={onMove}
-          onMouseLeave={() => setZoom(null)}
-        >
-          <PouchMockup
-            product={product}
-            weightLabel={variant.label}
-            className="transition-transform duration-200"
-            style={zoom ? { transform: 'scale(1.8)', transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
-          />
+        {/* Clear, un-zoomed product image with full-bleed matching nuts/seeds backdrop */}
+        <div className="relative aspect-square w-full overflow-hidden bg-[#F2E9DC] md:aspect-auto md:min-h-[460px]">
+          <PouchMockup product={product} weightLabel={variant.label} className="!rounded-none" />
         </div>
 
         <div className="flex flex-col gap-5 p-6 md:p-8">
@@ -115,6 +100,11 @@ export default function ProductModal({ product, onClose }) {
                   }`}
                 >
                   {v.label} · {formatPrice(v.price)}
+                  {v.mrp > v.price && (
+                    <span className="ml-1.5 text-xs font-normal opacity-65 line-through">
+                      {formatPrice(v.mrp)}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

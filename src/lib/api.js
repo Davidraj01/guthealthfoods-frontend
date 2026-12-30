@@ -7,7 +7,7 @@ export const setToken = (t) => (t ? localStorage.setItem(TOKEN_KEY, t) : localSt
 const BASE_URL = (API_URL || '').replace(/\/+$/, '');
 
 // Thin fetch wrapper: JSON in/out, attaches the admin token, throws readable errors.
-async function request(path, { method = 'GET', body, auth = false, form } = {}) {
+async function request(path, { method = 'GET', body, auth = false, form, signal } = {}) {
   const headers = {};
   if (auth && getToken()) headers.Authorization = `Bearer ${getToken()}`;
   if (body) headers['Content-Type'] = 'application/json';
@@ -16,6 +16,7 @@ async function request(path, { method = 'GET', body, auth = false, form } = {}) 
     method,
     headers,
     body: form || (body ? JSON.stringify(body) : undefined),
+    signal,
   });
   const contentType = res.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
@@ -35,7 +36,13 @@ async function request(path, { method = 'GET', body, auth = false, form } = {}) 
 }
 
 export const api = {
-  products: () => request('/products'),
+  products: (params = {}, options = {}) => {
+    const qs = new URLSearchParams();
+    if (params?.q) qs.set('q', params.q);
+    if (params?.category && params.category !== 'all') qs.set('category', params.category);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return request(`/products${suffix}`, options);
+  },
   placeOrder: (payload) => request('/orders', { method: 'POST', body: payload }),
   sendContact: (payload) => request('/contact', { method: 'POST', body: payload }),
   subscribe: (email) => request('/subscribers', { method: 'POST', body: { email } }),

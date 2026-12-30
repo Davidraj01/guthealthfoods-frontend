@@ -7,8 +7,8 @@ import { useCart } from '../store/cartStore';
 import { flyToCart } from '../store/flightStore';
 
 const CATEGORY_LABELS = {
-  roasted: 'ROASTED NUTS & SEEDS',
-  laddu: 'NO-SUGAR LADDUS',
+  roasted: 'SPICY SNACKS · OIL-FREE',
+  laddu: 'SWEETS & LADDUS · NO SUGAR',
   sprouted: 'SPROUTED MIXES',
 };
 
@@ -40,7 +40,7 @@ export default function ProductCard({ product, onOpen }) {
         aria-label={`View ${product.name}`}
         className="relative block aspect-square w-full overflow-hidden bg-white p-2 text-left"
       >
-        <div className="h-full w-full overflow-hidden rounded-xl bg-white transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+        <div className="h-full w-full overflow-hidden rounded-xl bg-white">
           <PouchMockup product={product} weightLabel={variant.label} />
         </div>
 
@@ -112,14 +112,21 @@ export default function ProductCard({ product, onOpen }) {
           </div>
 
           <div className="mb-3 mt-4 flex items-baseline justify-between gap-2">
-            <motion.span
-              key={variant._id}
-              initial={{ y: 5, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              className="font-display text-xl font-extrabold text-[#2E7D32]"
-            >
-              {formatPrice(variant.price)}
-            </motion.span>
+            <div className="flex items-baseline gap-2">
+              <motion.span
+                key={variant._id}
+                initial={{ y: 5, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                className="font-display text-xl font-extrabold text-[#2E7D32]"
+              >
+                {formatPrice(variant.price)}
+              </motion.span>
+              {variant.mrp > variant.price && (
+                <span className="text-xs font-medium text-roast/50 line-through">
+                  {formatPrice(variant.mrp)}
+                </span>
+              )}
+            </div>
             <span
               className={`text-[11px] font-semibold ${
                 soldOut ? 'text-red-600' : 'text-roast/60'

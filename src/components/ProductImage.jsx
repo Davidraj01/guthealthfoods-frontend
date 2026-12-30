@@ -4,14 +4,18 @@ import { imageSrc } from '../lib/api';
 // Built-in HD studio photography mapped by product slug (used whenever no custom photo is uploaded in /admin).
 const PRODUCT_PHOTOS = {
   'pepper-cashew-and-pumpkin-seed': '/images/prod-pepper-cashew-pumpkin.jpg',
+  'spicy-nuts-and-seeds-mixture': '/images/cat-roasted.jpg',
   'spicy-nuts-and-seeds-mix': '/images/cat-roasted.jpg',
+  'black-raisins-and-flax-seeds': '/images/cat-seeds.jpg',
+  'flaxseed-and-raisin-mix': '/images/cat-seeds.jpg',
   'roasted-pepper-cashew': '/images/prod-pepper-cashew.jpg',
   'roasted-peanut': '/images/gallery-roasting.jpg',
+  'peanuts-balls-with-raisins-and-dates': '/images/prod-peanut-laddu.jpg',
   'peanut-ball-and-seeds-laddu': '/images/prod-peanut-laddu.jpg',
+  'green-gram-laddu': '/images/gallery-laddus.jpg',
   'greengram-laddu': '/images/gallery-laddus.jpg',
   'flax-seed-laddu': '/images/cat-laddu.jpg',
   'sprouted-dry-green-gram-mixture': '/images/cat-sprouted.jpg',
-  'flaxseed-and-raisin-mix': '/images/cat-seeds.jpg',
 };
 
 const CATEGORY_PHOTOS = {
@@ -32,8 +36,9 @@ const toSlug = (s = '') =>
 // Shows uploaded /admin photo first, then matching local HD studio photo, then category icon fallback.
 export default function ProductImage({ product, className = '', style, lazy = true }) {
   const uploaded = imageSrc(product.image);
-  const key = product.slug || toSlug(product.name);
-  const src = uploaded || PRODUCT_PHOTOS[key] || CATEGORY_PHOTOS[product.category];
+  const rawKey = product.slug || toSlug(product.name);
+  const key = rawKey.replace(/-(100g|200g|500g|1kg)$/, '');
+  const src = uploaded || PRODUCT_PHOTOS[rawKey] || PRODUCT_PHOTOS[key] || CATEGORY_PHOTOS[product.category];
 
   if (src) {
     return (

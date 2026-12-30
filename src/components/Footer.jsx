@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Mail, MessageCircle, Phone } from 'lucide-react';
 import { BRAND } from '../lib/config';
+import { whatsappHelloUrl } from '../lib/whatsapp';
 import { api } from '../lib/api';
 
 export default function Footer() {
@@ -67,7 +68,7 @@ export default function Footer() {
           <h4 className="font-display font-bold !text-cream">Customer care</h4>
           <a href={`mailto:${BRAND.email}`} className="flex items-center gap-2 text-cream/80 hover:text-gold"><Mail className="h-4 w-4" />{BRAND.email}</a>
           <a href="tel:+919345751785" className="flex items-center gap-2 text-cream/80 hover:text-gold"><Phone className="h-4 w-4" />{BRAND.displayPhone}</a>
-          <a href={BRAND.whatsappCatalogUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cream/80 hover:text-gold"><MessageCircle className="h-4 w-4" />View our WhatsApp catalog</a>
+          <a href={whatsappHelloUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cream/80 hover:text-gold"><MessageCircle className="h-4 w-4" />Chat &amp; order on WhatsApp</a>
         </div>
 
         <form onSubmit={subscribe} className="text-sm">

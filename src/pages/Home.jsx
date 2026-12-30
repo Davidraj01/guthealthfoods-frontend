@@ -31,7 +31,7 @@ export default function Home() {
             <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Pick your crunch</h2>
             <p className="mt-2 text-sm text-roast/80 sm:text-base">Choose your pouch size, tap the eye icon for ingredients, and add to cart.</p>
           </FadeUp>
-          <ProductBrowser featuredOnly limit={8} />
+          <ProductBrowser featuredOnly limit={12} />
           <div className="mt-10 text-center">
             <Link to="/shop" className="btn-outline">See the full range <ArrowRight className="h-4 w-4" /></Link>
           </div>
