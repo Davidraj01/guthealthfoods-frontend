@@ -6,6 +6,7 @@ import Footer from './Footer';
 import CartDrawer from './CartDrawer';
 import FlyLayer from './FlyLayer';
 import ScrollToTop from './ScrollToTop';
+import ChatWidget from './ChatWidget';
 import { whatsappHelloUrl } from '../lib/whatsapp';
 
 // Shared shell for every public page.
@@ -32,16 +33,17 @@ export default function Layout() {
       <CartDrawer />
       <FlyLayer />
       <ScrollToTop />
+      <ChatWidget />
 
-      {/* Floating WhatsApp quick-order button (bottom-left, matching reference) */}
+      {/* Floating WhatsApp quick-order button (aligned on the exact same row as AI chatbot) */}
       <a
         href={whatsappHelloUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat or order on WhatsApp"
-        className="fixed bottom-5 left-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lift ring-2 ring-white transition hover:scale-105 hover:brightness-95 sm:bottom-6 sm:left-6"
+        className="fixed bottom-20 left-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lift ring-2 ring-white transition hover:scale-105 hover:brightness-95 sm:left-6 sm:h-14 sm:w-14"
       >
-        <MessageCircle className="h-6 w-6 fill-white/15" />
+        <MessageCircle className="h-6 w-6 fill-white/15 sm:h-7 sm:w-7" />
       </a>
     </>
   );

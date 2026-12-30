@@ -39,6 +39,7 @@ export const api = {
   placeOrder: (payload) => request('/orders', { method: 'POST', body: payload }),
   sendContact: (payload) => request('/contact', { method: 'POST', body: payload }),
   subscribe: (email) => request('/subscribers', { method: 'POST', body: { email } }),
+  chat: (message, history = []) => request('/chat', { method: 'POST', body: { message, history } }),
 
   // admin
   login: (email, password) => request('/auth/login', { method: 'POST', body: { email, password } }),
