@@ -84,13 +84,37 @@ const RAW = [
     tagline: 'Peanut, sunflower & flax seeds bound by dates.',
     description:
       'Hand-rolled peanut energy balls with sunflower seeds, flax seeds, raisins and soft dates. Sweetened naturally — zero added sugar or oil.',
-    ingredients: ['Peanut', 'Sunflower Seeds', 'Flax Seed', 'Raisins', 'Dates'],
+    ingredients: ['Peanut', 'Seeds', 'Sunflower Seeds', 'Flax Seeds', 'Raisins', 'Dates'],
     badges: [NO_SUGAR, NO_OIL],
     highlights: ['Naturally sweetened by raisins & dates', 'Plant protein & omega-3', 'No added sugar'],
     variants: [
       { _id: 'pb-100', label: '100g', price: 75, mrp: 110, stock: 50 },
       { _id: 'pb-200', label: '200g', price: 150, mrp: 200, stock: 50 },
     ],
+    featured: true,
+  },
+  {
+    name: 'Whole Pepper Cashew',
+    category: 'roasted',
+    tagline: 'Whole cashews dry-roasted with black pepper.',
+    description:
+      'Crunchy whole cashews dry-roasted without oil and tossed with freshly cracked black pepper and rock salt.',
+    ingredients: ['Whole Cashew', 'Black Pepper', 'Rock Salt'],
+    badges: [NO_OIL, NO_FRY, 'High protein'],
+    highlights: ['Whole crunchy cashews', 'Freshly cracked black pepper', 'Zero oil, zero deep fry'],
+    variants: [{ _id: 'wpc-100', label: '100g', price: 150, stock: 50 }],
+    featured: true,
+  },
+  {
+    name: 'Roasted and Salted Peanut',
+    category: 'roasted',
+    tagline: 'Classic dry-roasted peanuts with a light pinch of salt.',
+    description:
+      'Golden peanuts slow dry-roasted without a drop of oil and lightly seasoned with salt for a crisp, wholesome snack.',
+    ingredients: ['Peanut', 'Rock Salt'],
+    badges: [NO_OIL, NO_FRY],
+    highlights: ['Oil-free slow roast', 'Natural plant protein', '200g value pouch'],
+    variants: [{ _id: 'rsp-200', label: '200g', price: 80, stock: 50 }],
     featured: true,
   },
 ];
