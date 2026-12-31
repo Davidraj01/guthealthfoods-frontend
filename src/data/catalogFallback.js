@@ -102,7 +102,7 @@ const RAW = [
     ingredients: ['Whole Cashew', 'Black Pepper', 'Rock Salt'],
     badges: [NO_OIL, NO_FRY, 'High protein'],
     highlights: ['Whole crunchy cashews', 'Freshly cracked black pepper', 'Zero oil, zero deep fry'],
-    variants: [{ _id: 'wpc-100', label: '100g', price: 150, stock: 50 }],
+    variants: [{ _id: 'wpc-100', label: '100g', price: 150, mrp: 180, stock: 50 }],
     featured: true,
   },
   {
@@ -114,7 +114,7 @@ const RAW = [
     ingredients: ['Peanut', 'Rock Salt'],
     badges: [NO_OIL, NO_FRY],
     highlights: ['Oil-free slow roast', 'Natural plant protein', '200g value pouch'],
-    variants: [{ _id: 'rsp-200', label: '200g', price: 80, stock: 50 }],
+    variants: [{ _id: 'rsp-200', label: '200g', price: 80, mrp: 100, stock: 50 }],
     featured: true,
   },
 ];
